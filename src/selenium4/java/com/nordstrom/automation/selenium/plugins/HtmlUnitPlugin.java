@@ -334,6 +334,14 @@ public class HtmlUnitPlugin extends RemoteWebDriverPlugin {
      *  &lt;artifactId&gt;htmlunit-xpath&lt;/artifactId&gt;
      *  &lt;version&gt;4.11.0&lt;/version&gt;
      *&lt;/dependency&gt;</pre>
+     * 
+     * <b>org.htmlunit.csp.Policy</b>
+     * 
+     * <pre>&lt;dependency&gt;
+     *  &lt;groupId&gt;org.htmlunit&lt;/groupId&gt;
+     *  &lt;artifactId&gt;htmlunit-csp&lt;/artifactId&gt;
+     *  &lt;version&gt;5.9.0&lt;/version&gt;
+     *&lt;/dependency&gt;</pre>
      */
     private static final String[] DEPENDENCY_CONTEXTS = { "org.openqa.selenium.htmlunit.HtmlUnitDriver",
             "org.openqa.selenium.htmlunit.remote.HtmlUnitDriverInfo", "org.openqa.selenium.By",
@@ -344,7 +352,7 @@ public class HtmlUnitPlugin extends RemoteWebDriverPlugin {
             "org.eclipse.jetty.util.IO", "org.eclipse.jetty.io.EndPoint", "org.eclipse.jetty.http.Syntax",
             "net.bytebuddy.matcher.ElementMatcher", "org.htmlunit.corejs.javascript.Symbol",
             "org.htmlunit.cssparser.parser.CSSErrorHandler", "org.htmlunit.cyberneko.xerces.xni.XNIException",
-            "org.htmlunit.xpath.xml.utils.PrefixResolver" };
+            "org.htmlunit.xpath.xml.utils.PrefixResolver", "org.htmlunit.csp.Policy" };
     
     private static final String WEB_ELEMENT_CLASS_NAME =
             "org.openqa.selenium.htmlunit.HtmlUnitWebElement";
