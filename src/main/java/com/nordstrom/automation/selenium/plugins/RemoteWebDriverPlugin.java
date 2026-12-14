@@ -11,7 +11,6 @@ import java.util.stream.Stream;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.remote.RemoteWebDriver;
 
 import com.nordstrom.automation.selenium.ManagedDriverPlugin;
 import com.nordstrom.automation.selenium.SeleniumConfig;
@@ -68,7 +67,7 @@ public abstract class RemoteWebDriverPlugin implements ManagedDriverPlugin {
      * {@inheritDoc}
      */
     @Override
-    public <T extends RemoteWebDriver> Constructor<T> getRemoteWebDriverCtor(Capabilities desiredCapabilities) {
+    public <T extends WebDriver> Constructor<T> getRemoteWebDriverCtor(Capabilities desiredCapabilities) {
         return null;
     }
     

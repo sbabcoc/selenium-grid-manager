@@ -17,7 +17,6 @@ import org.apache.commons.lang3.SystemUtils;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.remote.RemoteWebDriver;
 import com.nordstrom.automation.selenium.AbstractSeleniumConfig.SeleniumSettings;
 import com.nordstrom.automation.selenium.ManagedDriverPlugin;
 import com.nordstrom.automation.selenium.exceptions.GridServerLaunchFailedException;
@@ -93,7 +92,7 @@ public abstract class AppiumPluginBase implements ManagedDriverPlugin {
      */
     @Override
     @SuppressWarnings("unchecked")
-    public <T extends RemoteWebDriver> Constructor<T> getRemoteWebDriverCtor(Capabilities desiredCapabilities) {
+    public <T extends WebDriver> Constructor<T> getRemoteWebDriverCtor(Capabilities desiredCapabilities) {
         String automationName = (String) desiredCapabilities.getCapability("appium:automationName");
         if (automationName == null) {
             automationName = (String) desiredCapabilities.getCapability("automationName");
