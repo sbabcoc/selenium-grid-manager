@@ -75,6 +75,17 @@ public class NodeBinaryFinder {
     }
     
     /**
+     * Find the 'node' (Node.js runtime) binary.
+     * 
+     * @return path to the 'node' binary as a {@link File} object
+     * @throws GridServerLaunchFailedException if 'node' isn't found
+     * @since 38.5.1
+     */
+    public static File findNodeBinary() throws GridServerLaunchFailedException {
+        return findBinary("node", SeleniumSettings.NODE_BINARY_PATH, "'node' runtime");
+    }
+    
+    /**
      * Find the 'pm2' binary.
      * 
      * @return path to the 'pm2' binary as a {@link File} object
