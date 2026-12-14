@@ -217,8 +217,11 @@ public abstract class AbstractAppiumPlugin extends AppiumPluginBase {
         ProcessBuilder builder;
         String appiumBinaryPath = findMainScript().getAbsolutePath();
         
+        File nodeBinary = NodeBinaryFinder.findNodeBinary().getAbsoluteFile();
         File pm2Binary = NodeBinaryFinder.findPM2Binary().getAbsoluteFile();
 
+        // specify path to 'appium' main script (first argument to 'node')
+        argsList.add(0, winQuote + appiumBinaryPath + winQuote);
         argsList.add(0, "--");
         
         // if capturing output
@@ -232,8 +235,15 @@ public abstract class AbstractAppiumPlugin extends AppiumPluginBase {
         argsList.add(0, "appium-" + portNum);
         argsList.add(0, "--name");
         
-        // specify path to 'appium' main script 
-        argsList.add(0, winQuote + appiumBinaryPath + winQuote);
+        // specify 'pm2' interpreter mode and target binary:
+        // Appium 4 is ESM-only, and its scripts only start the server when Node itself loads them
+        // as the entry module ('import.meta.main'). When 'pm2' loads a script through its own Node
+        // wrapper (ProcessContainerFork), that check is false and the process idles silently. To
+        // ensure that the 'appium' main script is the entry module, 'pm2' launches 'node' as a
+        // plain binary (interpreter: none), with the script as its first argument.
+        argsList.add(0, "none");
+        argsList.add(0, "--interpreter");
+        argsList.add(0, winQuote + nodeBinary.getAbsolutePath() + winQuote);
         argsList.add(0, "start");
         
         // This is the original pre-refactor pattern: on Windows, join every token into one

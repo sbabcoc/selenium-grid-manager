@@ -203,7 +203,14 @@ public class LocalSeleniumGrid extends SeleniumGrid {
     static boolean isGridReady(SeleniumConfig config, GridServer hubServer, Collection<GridServer> nodeServers) {
         if (!GridServer.isHubActive(hubServer.getUrl())) return false;
         for (GridServer nodeServer : nodeServers) {
-            if (!GridServer.isNodeRegistered(hubServer.getUrl(), nodeServer.getUrl())) return false;
+            if (!GridServer.isNodeRegistered(hubServer.getUrl(), nodeServer.getUrl())) {
+                // Appium 4 no longer self-registers with Selenium 3 hubs ('--nodeconfig' was removed);
+                // register PM2-managed Appium servers on their behalf once they're ready
+                if (nodeServer instanceof AppiumGridServer) {
+                    AppiumNodeRegistrar.registerIfReady(hubServer.getUrl(), (AppiumGridServer) nodeServer);
+                }
+                return false;
+            }
         }
         return true;
     }
