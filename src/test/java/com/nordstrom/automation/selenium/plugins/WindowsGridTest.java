@@ -6,7 +6,6 @@ import org.junit.Assume;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import org.openqa.selenium.Keys;
 
 import com.nordstrom.automation.selenium.ManagedDriverPlugin;
 import com.nordstrom.automation.selenium.annotations.InitialPage;
@@ -40,7 +39,8 @@ public class WindowsGridTest extends JUnitBase {
         NotepadApplication page = getInitialPage();
         page.modifyDocument("Hello world!");
         assertEquals(page.getDocumentContent(), "Hello world!");
-        page.modifyDocument(Keys.CONTROL + "z");
+        page.undoChanges();
+        assertEquals(page.getDocumentContent(), "");
     }
 
     private void createSeleniumGrid() {
