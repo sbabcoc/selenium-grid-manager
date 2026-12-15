@@ -72,6 +72,20 @@ public abstract class AppiumPluginBase implements ManagedDriverPlugin {
     }
 
     /**
+     * Get the Appium automation name for this plug-in.
+     * <p>
+     * <b>NOTE</b>: This is matched against the {@code appium:automationName} capability to select the driver
+     * class, and its lower-case form names the Appium driver to load ({@code --use-drivers}). The default is
+     * the browser name; plug-ins whose browser name differs from the automation name must override this.
+     *
+     * @return Appium automation name
+     * @since [next-major]
+     */
+    public String getAutomationName() {
+        return getBrowserName();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
@@ -97,7 +111,7 @@ public abstract class AppiumPluginBase implements ManagedDriverPlugin {
         if (automationName == null) {
             automationName = (String) desiredCapabilities.getCapability("automationName");
         }
-        if (getBrowserName().equalsIgnoreCase(automationName)) {
+        if (getAutomationName().equalsIgnoreCase(automationName)) {
             try {
                 return (Constructor<T>) Class.forName(getDriverClassName()).getConstructor(ARG_TYPES);
             } catch (SecurityException | ClassNotFoundException | NoSuchMethodException | ClassCastException eaten) {
