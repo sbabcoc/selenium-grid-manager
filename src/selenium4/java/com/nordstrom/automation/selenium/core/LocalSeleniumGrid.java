@@ -22,6 +22,7 @@ import com.nordstrom.automation.selenium.AbstractSeleniumConfig.SeleniumSettings
 import com.nordstrom.automation.selenium.DriverPlugin;
 import com.nordstrom.automation.selenium.ManagedDriverPlugin;
 import com.nordstrom.automation.selenium.SeleniumConfig;
+import com.nordstrom.automation.selenium.plugins.UiAutomator2Plugin;
 import com.nordstrom.automation.selenium.core.registration.PidHubRegistrationStrategy;
 import com.nordstrom.automation.selenium.core.registration.PidNodeRegistrationStrategy;
 import com.nordstrom.automation.selenium.core.registration.RegistrationStrategy;
@@ -192,6 +193,14 @@ public class LocalSeleniumGrid extends SeleniumGrid {
         }
         
         awaitGridReady(hubServer, nodeServers);
+        
+        // provision devices for newly-started UiAutomator2 Appium servers
+        for (GridServer nodeServer : nodeServers) {
+            if (nodeServer instanceof AppiumGridServer && UiAutomator2Plugin.DRIVER_NAME
+                    .equalsIgnoreCase(((AppiumGridServer) nodeServer).getBrowserName())) {
+                UiAutomator2Provisioner.provision(nodeServer.getUrl());
+            }
+        }
     }
     
     /**

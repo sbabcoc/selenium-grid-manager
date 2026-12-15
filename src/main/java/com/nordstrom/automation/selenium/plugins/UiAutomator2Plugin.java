@@ -37,6 +37,14 @@ public class UiAutomator2Plugin extends AbstractAppiumPlugin {
     
     private static final Map<String, String> PERSONALITIES;
     
+    /**
+     * Skip per-session server installation and device initialization. This is safe because local grids
+     * provision the device (see {@link com.nordstrom.automation.selenium.core.UiAutomator2Provisioner}) before
+     * the first session.
+     */
+    private static final String DEFAULT_CAPS =
+            "{\"appium:skipServerInstallation\":true,\"appium:skipDeviceInitialization\":true}";
+    
     private static final String DRIVER_CLASS_NAME = "io.appium.java_client.android.AndroidDriver";
     
     static {
@@ -60,6 +68,14 @@ public class UiAutomator2Plugin extends AbstractAppiumPlugin {
     @Override
     public Map<String, String> getPersonalities() {
         return PERSONALITIES;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getDefaultCapabilities() {
+        return DEFAULT_CAPS;
     }
 
     /**

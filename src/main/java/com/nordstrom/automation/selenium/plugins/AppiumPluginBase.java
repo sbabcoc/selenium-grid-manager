@@ -108,6 +108,19 @@ public abstract class AppiumPluginBase implements ManagedDriverPlugin {
     }
 
     /**
+     * Get the built-in Appium launch-time default capabilities for this plug-in.
+     * <p>
+     * <b>NOTE</b>: These are used only if the {@code appium.default.caps} setting is undefined; a defined setting
+     * replaces them outright. The base implementation returns {@code null} (no default capabilities).
+     *
+     * @return JSON object of default capabilities; {@code null} for none
+     * @since [next-major]
+     */
+    public String getDefaultCapabilities() {
+        return null;
+    }
+
+    /**
      * Get the name of the {@link WebDriver} implementation for this plug-in.
      *
      * @return driver-specific {@link WebDriver} class name
