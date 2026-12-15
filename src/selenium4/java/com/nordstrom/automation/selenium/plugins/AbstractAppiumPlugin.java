@@ -171,8 +171,11 @@ public abstract class AbstractAppiumPlugin extends AppiumPluginBase {
         }
         
         // resolve default capabilities — client override, legacy APPIUM_CLI_ARGS redirect above,
-        // or the built-in skip-flags default — and apply once, as a launch-time Appium default.
+        // or this plug-in's built-in default — and apply once, as a launch-time Appium default.
         String defaultCaps = config.getString(SeleniumSettings.APPIUM_DEFAULT_CAPS.key());
+        if (defaultCaps == null) {
+            defaultCaps = getDefaultCapabilities();
+        }
         if (defaultCaps != null && !defaultCaps.isEmpty()) {
             // Appium accepts a path to a JSON file as the --default-capabilities value, in addition
             // to raw JSON. Using a file avoids ever placing a value containing embedded double-quote
