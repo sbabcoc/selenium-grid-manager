@@ -114,7 +114,7 @@ public abstract class AppiumPluginBase implements ManagedDriverPlugin {
      * replaces them outright. The base implementation returns {@code null} (no default capabilities).
      *
      * @return JSON object of default capabilities; {@code null} for none
-     * @since [next-major]
+     * @since 40.1.0
      */
     public String getDefaultCapabilities() {
         return null;

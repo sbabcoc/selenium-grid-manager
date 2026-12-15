@@ -49,7 +49,7 @@ import com.nordstrom.automation.selenium.SeleniumConfig;
  * {@code ANDROID_SDK_ROOT}) if defined; otherwise from the system path. Driver package versions are read from
  * {@code APPIUM_HOME} (default: {@code ~/.appium}).
  *
- * @since [next-major]
+ * @since 40.1.0
  */
 public final class UiAutomator2Provisioner {
 
