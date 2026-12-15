@@ -10,15 +10,12 @@ import com.nordstrom.automation.selenium.SeleniumConfig;
  * This class is the plug-in for the <b>Windows</b> engine of <b>Appium</b>
  * <p>
  * <b>NOTE</b>: This plug-in uses the <b>Wincore</b> driver ({@code appium-wincore-driver}), the successor of
- * the retired <b>Windows</b> driver. The browser name and personality remain <b>Windows</b>.
+ * the retired <b>Windows</b> driver. Its browser name, personality, and automation name are <b>Wincore</b>.
  */
 public class WindowsPlugin extends AbstractAppiumPlugin {
 
     /** driver name */
-    public static final String DRIVER_NAME = "Windows";
-    
-    /** Appium automation name */
-    public static final String AUTOMATION_NAME = "Wincore";
+    public static final String DRIVER_NAME = "Wincore";
     
     /**
      * Constructor for <b>WindowsPlugin</b> objects.
@@ -32,7 +29,7 @@ public class WindowsPlugin extends AbstractAppiumPlugin {
     
     private static final String BASELINE =
             "{\"appium:automationName\":\"Wincore\",\"platformName\":\"Windows\"," +
-             "\"nord:options\":{\"personality\":\"Windows\"," +
+             "\"nord:options\":{\"personality\":\"Wincore\"," +
                                "\"pluginClass\":\"com.nordstrom.automation.selenium.plugins.WindowsPlugin\"}}";
     
     private static final Map<String, String> PERSONALITIES;
@@ -63,14 +60,6 @@ public class WindowsPlugin extends AbstractAppiumPlugin {
     @Override
     public Map<String, String> getPersonalities() {
         return PERSONALITIES;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public String getAutomationName() {
-        return AUTOMATION_NAME;
     }
 
     /**

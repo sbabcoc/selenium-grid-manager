@@ -198,7 +198,7 @@ public abstract class AbstractAppiumPlugin extends AppiumPluginBase {
         
         // add driver specification
         argsList.add("--use-drivers");
-        argsList.add(getAutomationName().toLowerCase());
+        argsList.add(getBrowserName().toLowerCase());
         
         // UiAutomator2: enable ChromeDriver auto-download
         if (getBrowserName().equalsIgnoreCase("uiautomator2")) {
