@@ -28,6 +28,9 @@ public class DriverBinaryFinder {
      * <b>NOTE</b>: If {@code driverPathProperty} is set (as a system property or, failing that, via
      * {@code driverPathEnvVar}) and resolves to an executable file, this path is returned directly and
      * {@link WebDriverManager} is never invoked.
+     * <p>
+     * <b>NOTE</b>: On macOS, if <b>Google Chrome for Testing</b> is installed, the Chrome driver is matched to this
+     * browser, because it's the one that {@code ChromeDriver} launches.
      * 
      * @param capabilities For driver binaries, the required capabilities for the specified driver
      * @param driverPathProperty name of the system property that specifies the path to the driver executable
@@ -45,6 +48,7 @@ public class DriverBinaryFinder {
         }
         Capabilities caps = SeleniumConfig.getConfig().getCapabilitiesForJson(capabilities)[0];
         WebDriverManager manager = WebDriverManager.getInstance(caps.getBrowserName()).capabilities(caps);
+        ChromeForTestingFinder.find(caps.getBrowserName()).ifPresent(manager::browserBinary);
         manager.setup();
         return new File(manager.getDownloadedDriverPath());
     }
