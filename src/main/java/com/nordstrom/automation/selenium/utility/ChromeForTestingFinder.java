@@ -13,7 +13,7 @@ import java.util.stream.Stream;
  * <b>WebDriverManager</b> nor <b>SeleniumManager</b> checks for this application. Without the path to this browser,
  * these managers can provide a driver that doesn't match the browser that gets launched.
  *
- * @since [next-major]
+ * @since 40.3.1
  */
 final class ChromeForTestingFinder {
 
