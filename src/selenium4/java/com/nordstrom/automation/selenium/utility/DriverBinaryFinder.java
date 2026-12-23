@@ -3,6 +3,7 @@ package com.nordstrom.automation.selenium.utility;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.manager.SeleniumManager;
@@ -30,6 +31,9 @@ public class DriverBinaryFinder {
      * <b>NOTE</b>: If {@code driverPathProperty} is set (as a system property or, failing that, via
      * {@code driverPathEnvVar}) and resolves to an executable file, this path is returned directly and
      * {@link SeleniumManager} is never invoked.
+     * <p>
+     * <b>NOTE</b>: On macOS, if <b>Google Chrome for Testing</b> is installed, the Chrome driver is matched to this
+     * browser, because it's the one that {@code ChromeDriver} launches.
      * 
      * @param capabilities For driver binaries, the required capabilities for the specified driver
      * @param driverPathProperty name of the system property that specifies the path to the driver executable
@@ -46,9 +50,10 @@ public class DriverBinaryFinder {
             }
         }
         Capabilities caps = SeleniumConfig.getConfig().getCapabilitiesForJson(capabilities)[0];
-        SeleniumManager manager = SeleniumManager.getInstance();
-        Result result = manager.getBinaryPaths(
-            new ArrayList<String>(Arrays.asList("--browser", caps.getBrowserName())));
+        List<String> args = new ArrayList<>(Arrays.asList("--browser", caps.getBrowserName()));
+        ChromeForTestingFinder.find(caps.getBrowserName())
+                .ifPresent(path -> args.addAll(Arrays.asList("--browser-path", path)));
+        Result result = SeleniumManager.getInstance().getBinaryPaths(args);
         return new File(result.getDriverPath());
     }
 }

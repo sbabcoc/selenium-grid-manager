@@ -31,6 +31,8 @@ The task of launching the grid servers is performed by the **Gradle** `runGrid` 
 
 Since the release of **Selenium Foundation** [28.0.0](https://github.com/sbabcoc/Selenium-Foundation/releases/tag/v28.0.0), we now use **Selenium Manager** (Selenium 4) and **Web Driver Manager** (Selenium 3) to acquire compatible drivers for the browsers targeted by your tests. If the manager is unable to locate or download a required driver, **DriverExecutableNotFoundException** is thrown.
 
+> **NOTE**: On macOS, **ChromeDriver** launches **Google Chrome for Testing** if it's installed, even if **Google Chrome** is installed as well. The driver is matched to the browser that will be launched.
+
 This feature does not include management of Appium [automation engines](docs/ConfiguringProjectSettings.md#appium-automation-engine-support), which must be installed separately.
 
 **NOTE**: This driver acquisition process is bypassed for test classes that implement the [DriverProvider](docs/ConfiguringProjectSettings.md#testing-with-non-default-browser-sessions) interface.
